@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>まりも日記ゲーム</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app-container">
+        <!-- 育成パート -->
+        <div id="marimo-container">
+            <h2 class="section-title">育成パート</h2>
+            <div id="stats-container">
+                <p>育成日数: <span id="nurturing-days">0</span>日</p>
+                <p>まりもの大きさ: <span id="marimo-size">100</span>%</p>
+            </div>
+            <div id="aquarium">
+                <div id="marimo"></div>
+            </div>
+            <button id="water-change-btn">水を換える</button>
+            <button id="reset-btn" class="hidden">まりもをリセットする</button>
+        </div>
+
+        <!-- 日記パート -->
+        <div id="diary-container">
+            <h2 class="section-title">日記パート</h2>
+            <form id="diary-form">
+                <div class="form-group">
+                    <label for="event">出来事</label>
+                    <textarea id="event" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="emotion-tags-container">感情 (複数選択可)</label>
+                    <div id="emotion-tags-container"></div>
+                    <input type="text" id="emotion-text" placeholder="または自由入力">
+                </div>
+                <div class="form-group">
+                    <label for="reason">感情の理由</label>
+                    <textarea id="reason" rows="2"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="emotion-level">感情レベル (1-10)</label>
+                    <input type="number" id="emotion-level" min="1" max="10" value="5" required>
+                </div>
+                <button type="submit">日記を書く</button>
+            </form>
+
+            <div id="diary-log-container">
+                <div class="log-title-container">
+                    <h3>過去の日記</h3>
+                    <button id="copy-all-btn" class="copy-btn">全日記をコピー</button>
+                </div>
+                <div id="diary-log"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- デバッグパート -->
+    <div id="debug-container">
+        <label>
+            <input type="checkbox" id="debug-switch">
+            デバッグモード
+        </label>
+        <div id="debug-controls" class="hidden">
+            <label for="debug-date">前回の水換え日を操作:</label>
+            <input type="date" id="debug-date">
+            <button id="debug-apply-btn">適用</button>
+        </div>
+    </div>
+
+    <footer id="app-footer">
+        <p class="benefits-text">出来事と合わせて「感情」を具体的に記録することで、自分の心を客観視し、気持ちを整理する効果があります。これによりストレスが軽減されるだけでなく、自分の感情パターンが明確になり、より深い自己理解へと繋がります。</p>
+        <p><b>【注意事項】</b>このアプリはブラウザのローカルストレージにデータを保存しています。異なるブラウザで開いたり、ブラウザのキャッシュ（閲覧履歴など）を削除すると、日記やまりものデータが消えてしまうのでご注意ください。</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
